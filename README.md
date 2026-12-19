@@ -42,6 +42,6 @@ Quan hệ cha-con NEED → FEAT → UC được thể hiện bằng **sub-issues
 
 ### Liên kết nhanh
 
-- [Kanban Board](https://github.com/users/OWNER/projects/1)
-- [Tạo issue mới từ template](https://github.com/OWNER/tms-requirements/issues/new/choose)
+- [Kanban Board](https://github.com/users/dtc245200188-nhl/projects/1)
+- [Tạo issue mới từ template](https://github.com/dtc245200188-nhl/tms-requirements/issues/new/choose)
 - [Hướng dẫn thiết lập ban đầu](docs/SETUP.md)
