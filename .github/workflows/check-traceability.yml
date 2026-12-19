@@ -1,0 +1,50 @@
+# Kiểm tra traceability: tìm các UC đang mở nhưng chưa ghi FEAT cha.
+# Chạy tự động 9h sáng thứ Hai hằng tuần (giờ Việt Nam) hoặc bấm tay: Actions -> Check Traceability -> Run workflow.
+# Nếu có UC thiếu FEAT, workflow báo FAILED (GitHub sẽ gửi email) và liệt kê danh sách trong tab Summary.
+name: Check Traceability
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'   # 02:00 UTC = 09:00 giờ Việt Nam (UTC+7), thứ Hai
+  workflow_dispatch:
+
+permissions:
+  issues: read
+
+jobs:
+  check-gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tìm UC không liên kết FEAT
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo,
+              state: 'open',
+              labels: 'use-case',
+              per_page: 100,
+            });
+
+            // Xóa comment HTML trước khi tìm: template có sẵn placeholder "vd: FEAT-01"
+            // nên nếu không xóa thì UC chưa điền FEAT vẫn bị coi là hợp lệ.
+            const hasFeat = (body) =>
+              /FEAT-\d+/.test((body || '').replace(/<!--[\s\S]*?-->/g, ''));
+
+            const orphans = issues
+              .filter((issue) => !issue.pull_request)
+              .filter((issue) => !hasFeat(issue.body));
+
+            const lines = orphans.map((issue) => `UC #${issue.number}: ${issue.title}`);
+
+            core.summary.addHeading('Kiểm tra traceability: UC thiếu FEAT', 2);
+            if (lines.length === 0) {
+              core.summary.addRaw('Không có UC nào thiếu FEAT.', true);
+            } else {
+              core.summary.addRaw(`Có ${lines.length} UC chưa liên kết FEAT:`, true).addList(lines);
+            }
+            await core.summary.write();
+
+            if (lines.length > 0) {
+              core.setFailed(`${lines.length} UC chưa liên kết FEAT:\n` + lines.join('\n'));
+            }

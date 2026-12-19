@@ -1,0 +1,521 @@
+{
+  "labels": [
+    { "name": "feature",        "color": "0E8A16", "description": "FEAT - Tính năng sản phẩm" },
+    { "name": "use-case",       "color": "1D76DB", "description": "UC - Ca sử dụng" },
+    { "name": "non-functional", "color": "F9D0C4", "description": "SUPL - Yêu cầu phi chức năng" },
+    { "name": "bug",            "color": "D73A4A", "description": "Bug report" },
+    { "name": "change-request", "color": "B60205", "description": "CR - Yêu cầu thay đổi" },
+    { "name": "NEED-01", "color": "0B2E59", "description": "Tự động hóa đăng ký môn" },
+    { "name": "NEED-02", "color": "0B2E59", "description": "Minh bạch thông tin đào tạo" },
+    { "name": "NEED-03", "color": "0B2E59", "description": "Cảnh báo học vụ sớm" },
+    { "name": "P0-Critical", "color": "B60205", "description": "Must-have, blocker" },
+    { "name": "P1-High",     "color": "D93F0B", "description": "Must-have (nhưng không blocker)" },
+    { "name": "P2-Medium",   "color": "FBCA04", "description": "Should-have" },
+    { "name": "P3-Low",      "color": "0E8A16", "description": "Could-have / Nice-to-have" },
+    { "name": "needs-analysis", "color": "5319E7", "description": "Cần BA phân tích" },
+    { "name": "ready-for-dev",  "color": "006B75", "description": "Đã sẵn sàng để dev code" },
+    { "name": "in-progress",    "color": "FBCA04", "description": "Đang được thực hiện" },
+    { "name": "blocked",        "color": "D73A4A", "description": "Bị chặn bởi dependency" },
+    { "name": "FURPS-F", "color": "BFDADC", "description": "Functionality" },
+    { "name": "FURPS-U", "color": "BFDADC", "description": "Usability" },
+    { "name": "FURPS-R", "color": "BFDADC", "description": "Reliability" },
+    { "name": "FURPS-P", "color": "BFDADC", "description": "Performance" },
+    { "name": "FURPS-S", "color": "BFDADC", "description": "Supportability" }
+  ],
+
+  "milestones": [
+    {
+      "key": "P1",
+      "title": "Phase 1 — MVP",
+      "description": "Tháng 1–4. NEED-01 + FEAT-01, FEAT-02, FEAT-04. UC cốt lõi: Đăng ký môn, Xếp TKB, Đăng nhập."
+    },
+    {
+      "key": "P2",
+      "title": "Phase 2 — Enhanced",
+      "description": "Tháng 5–8. NEED-02 + FEAT-03. UC mở rộng: Tra cứu CTĐT, Xem lịch sử, Dashboard."
+    },
+    {
+      "key": "P3",
+      "title": "Phase 3 — Advanced",
+      "description": "Tháng 9–12. NEED-03 + FEAT-05. UC nâng cao: Cảnh báo học vụ, Báo cáo phân tích, AI suggestions."
+    }
+  ],
+
+  "needs": [
+    {
+      "id": "NEED-01",
+      "title": "Tự động hóa đăng ký môn học",
+      "description": "Tự động hóa đăng ký môn học: giảm thời gian xử lý từ 5 ngày xuống dưới 1 ngày; giảm tỉ lệ sai sót từ 3% xuống dưới 0.1%.",
+      "stakeholders": ["Sinh viên (primary)", "Phòng Đào tạo (secondary)"],
+      "milestone": "P1",
+      "priority": "P0-Critical"
+    },
+    {
+      "id": "NEED-02",
+      "title": "Minh bạch thông tin đào tạo",
+      "description": "Sinh viên và giảng viên tra cứu được chương trình đào tạo, tiến độ và lịch sử học tập một cách rõ ràng, nhất quán, không phải hỏi trực tiếp Phòng Đào tạo.",
+      "stakeholders": ["Sinh viên (primary)", "Giảng viên", "Phòng Đào tạo"],
+      "milestone": "P2",
+      "priority": "P2-Medium"
+    },
+    {
+      "id": "NEED-03",
+      "title": "Cảnh báo học vụ sớm",
+      "description": "Phát hiện sớm sinh viên có nguy cơ học vụ để cố vấn học tập và nhà trường can thiệp kịp thời.",
+      "stakeholders": ["Sinh viên", "Giảng viên / cố vấn học tập", "Ban Giám hiệu"],
+      "milestone": "P3",
+      "priority": "P2-Medium"
+    }
+  ],
+
+  "feats": [
+    {
+      "id": "FEAT-00",
+      "need": "NEED-01",
+      "title": "Đăng nhập & Xác thực",
+      "description": "Cho phép người dùng (sinh viên, giảng viên, nhân viên Phòng Đào tạo) đăng nhập an toàn và phân quyền theo vai trò để sử dụng các chức năng của hệ thống. Đây là tính năng nền tảng của mọi FEAT khác.",
+      "stakeholders": ["Sinh viên", "Giảng viên", "Phòng Đào tạo"],
+      "ac": [
+        "Người dùng hợp lệ đăng nhập thành công và được chuyển đến trang phù hợp với vai trò",
+        "Thông tin đăng nhập sai hiển thị thông báo lỗi chung, không tiết lộ tài khoản có tồn tại hay không",
+        "Phiên đăng nhập tự hết hạn sau một khoảng thời gian không hoạt động"
+      ],
+      "kano": "Basic",
+      "kanoWhy": "người dùng mặc định phải có; thiếu thì không dùng được hệ thống, có đủ cũng không tạo thêm hài lòng.",
+      "deps": [],
+      "milestone": "P1",
+      "priority": "P0-Critical"
+    },
+    {
+      "id": "FEAT-01",
+      "need": "NEED-01",
+      "title": "Đăng ký môn học trực tuyến",
+      "description": "Cho phép sinh viên chọn môn từ danh sách môn được mở. Hệ thống tự động kiểm tra điều kiện tiên quyết, sĩ số và lịch trùng trước khi xác nhận đăng ký.",
+      "stakeholders": ["Sinh viên (primary)", "Phòng Đào tạo (secondary)"],
+      "ac": [
+        "Sinh viên chọn được môn từ danh sách môn được mở trong học kỳ",
+        "Hệ thống tự động kiểm tra điều kiện tiên quyết, sĩ số và lịch trùng trước khi xác nhận",
+        "Sinh viên nhận email xác nhận sau khi đăng ký thành công"
+      ],
+      "kano": "Performance",
+      "kanoWhy": "càng mượt, càng nhanh, sinh viên càng hài lòng.",
+      "deps": ["FEAT-04", "FEAT-00"],
+      "milestone": "P1",
+      "priority": "P0-Critical"
+    },
+    {
+      "id": "FEAT-02",
+      "need": "NEED-01",
+      "title": "Xếp thời khóa biểu tự động",
+      "description": "Hệ thống tự động đề xuất thời khóa biểu không trùng lịch từ danh sách môn học sinh viên chọn, giúp sinh viên không phải xếp thủ công.",
+      "stakeholders": ["Sinh viên (primary)"],
+      "ac": [
+        "Thời khóa biểu đề xuất không có hai lớp học phần trùng giờ",
+        "Sinh viên xem và chọn được một phương án khi có nhiều phương án",
+        "Khi không có phương án hợp lệ, hệ thống chỉ rõ các môn gây xung đột"
+      ],
+      "kano": "Delighter",
+      "kanoWhy": "sinh viên không mặc định đòi hỏi, nhưng khi có sẽ rất hài lòng.",
+      "deps": ["FEAT-04"],
+      "milestone": "P1",
+      "priority": "P1-High"
+    },
+    {
+      "id": "FEAT-03",
+      "need": "NEED-02",
+      "title": "Tra cứu thông tin đào tạo",
+      "description": "Cho phép sinh viên tra cứu chương trình đào tạo (CTĐT) và theo dõi tiến độ học tập qua dashboard.",
+      "stakeholders": ["Sinh viên (primary)", "Giảng viên"],
+      "ac": [
+        "Sinh viên xem được CTĐT của ngành mình, gồm các môn bắt buộc và tự chọn",
+        "Dashboard hiển thị số tín chỉ đã tích lũy, còn thiếu và điểm trung bình"
+      ],
+      "kano": "Basic",
+      "kanoWhy": "sinh viên mặc định kỳ vọng có thể tự tra cứu thông tin đào tạo của mình.",
+      "deps": ["FEAT-00", "FEAT-04"],
+      "milestone": "P2",
+      "priority": "P2-Medium"
+    },
+    {
+      "id": "FEAT-04",
+      "need": "NEED-01",
+      "title": "Quản lý danh mục môn học",
+      "description": "Cho phép Phòng Đào tạo quản lý danh mục môn học: thêm, sửa, ngừng mở môn, khai báo số tín chỉ và điều kiện tiên quyết. Đây là dữ liệu nền cho đăng ký môn và xếp thời khóa biểu.",
+      "stakeholders": ["Phòng Đào tạo (primary)"],
+      "ac": [
+        "Phòng Đào tạo thêm, sửa và ngừng mở được môn học trong danh mục",
+        "Mỗi môn có mã môn duy nhất, số tín chỉ và danh sách điều kiện tiên quyết"
+      ],
+      "kano": "Basic",
+      "kanoWhy": "thiếu danh mục môn học thì không thể mở đăng ký.",
+      "deps": ["FEAT-00"],
+      "milestone": "P1",
+      "priority": "P0-Critical"
+    },
+    {
+      "id": "FEAT-05",
+      "need": "NEED-03",
+      "title": "Cảnh báo học vụ sớm",
+      "description": "Tự động phát hiện sinh viên có nguy cơ học vụ, gửi cảnh báo, cung cấp báo cáo phân tích và gợi ý học tập bằng AI.",
+      "stakeholders": ["Sinh viên", "Giảng viên / cố vấn học tập", "Phòng Đào tạo", "Ban Giám hiệu"],
+      "ac": [
+        "Hệ thống xác định sinh viên có nguy cơ theo các tiêu chí học vụ đã cấu hình",
+        "Cố vấn học tập và sinh viên nhận được cảnh báo kèm lý do",
+        "Phòng Đào tạo xem và xuất được báo cáo phân tích học vụ"
+      ],
+      "kano": "Delighter",
+      "kanoWhy": "chưa nhiều người dùng chờ đợi, nhưng tạo khác biệt lớn khi có.",
+      "deps": ["FEAT-01", "FEAT-03"],
+      "milestone": "P3",
+      "priority": "P2-Medium"
+    }
+  ],
+
+  "ucs": [
+    {
+      "id": "UC-DN-01",
+      "feat": "FEAT-00",
+      "title": "Đăng nhập hệ thống",
+      "actor": "người dùng (sinh viên, giảng viên, nhân viên Phòng Đào tạo)",
+      "want": "đăng nhập bằng tài khoản của mình",
+      "goal": "truy cập các chức năng phù hợp với vai trò",
+      "ac": [
+        "Đăng nhập thành công với tài khoản hợp lệ và chuyển đến trang chủ theo vai trò",
+        "Sai tên đăng nhập hoặc mật khẩu thì hiển thị thông báo lỗi chung",
+        "Tài khoản bị khóa hoặc chưa kích hoạt không thể đăng nhập"
+      ],
+      "flow": [
+        "Người dùng mở trang đăng nhập",
+        "Người dùng nhập tên đăng nhập và mật khẩu",
+        "Hệ thống xác thực thông tin",
+        "Hệ thống tạo phiên và chuyển đến trang chủ theo vai trò"
+      ],
+      "exceptions": [
+        ["Sai thông tin đăng nhập", "Hiển thị thông báo lỗi chung và cho phép thử lại"],
+        ["Tài khoản bị khóa", "Hiển thị thông báo và hướng dẫn liên hệ Phòng Đào tạo"]
+      ],
+      "pre": ["Tài khoản đã được cấp và kích hoạt"],
+      "post": ["Phiên đăng nhập được tạo"],
+      "supl": [],
+      "milestone": "P1",
+      "priority": "P0-Critical"
+    },
+    {
+      "id": "UC-DK-01",
+      "feat": "FEAT-01",
+      "title": "Đăng ký môn học",
+      "actor": "sinh viên",
+      "want": "chọn môn học từ danh sách môn được mở và đăng ký",
+      "goal": "tôi có thể hoàn thành việc đăng ký môn học cho học kỳ mà không cần đến Phòng Đào tạo",
+      "ac": [
+        "Sinh viên đã đăng nhập có thể xem danh sách môn được mở",
+        "Hệ thống tự động kiểm tra điều kiện tiên quyết",
+        "Hệ thống kiểm tra sĩ số còn trống",
+        "Hệ thống kiểm tra trùng lịch",
+        "Sau khi đăng ký thành công, email xác nhận được gửi trong 5 phút"
+      ],
+      "flow": [
+        "Sinh viên chọn 'Đăng ký môn học'",
+        "Hệ thống hiển thị danh sách môn được mở",
+        "Sinh viên chọn môn và nhấn 'Đăng ký'",
+        "Hệ thống kiểm tra tất cả điều kiện",
+        "Hệ thống xác nhận đăng ký thành công và gửi email"
+      ],
+      "exceptions": [
+        ["Không đủ điều kiện tiên quyết", "Hiển thị thông báo cụ thể"],
+        ["Trùng lịch", "Đề xuất lớp học phần khác (nếu có)"],
+        ["Hết chỗ", "Đề xuất đưa vào danh sách chờ"]
+      ],
+      "pre": ["Sinh viên đã đăng nhập", "Đang trong thời gian đăng ký môn học của học kỳ"],
+      "post": ["Môn học được ghi nhận vào danh sách đăng ký của sinh viên", "Email xác nhận được gửi"],
+      "supl": ["SUPL-P-01", "SUPL-R-01"],
+      "status": "ready-for-dev",
+      "milestone": "P1",
+      "priority": "P0-Critical"
+    },
+    {
+      "id": "UC-DK-02",
+      "feat": "FEAT-01",
+      "title": "Hủy đăng ký môn học",
+      "actor": "sinh viên",
+      "want": "hủy một môn học đã đăng ký",
+      "goal": "điều chỉnh lại kế hoạch học tập trong thời gian được phép",
+      "ac": [
+        "Chỉ hủy được môn đã đăng ký và còn trong thời hạn cho phép hủy",
+        "Sau khi hủy, sĩ số lớp học phần được cập nhật ngay",
+        "Sinh viên nhận thông báo xác nhận hủy"
+      ],
+      "flow": [
+        "Sinh viên mở danh sách môn đã đăng ký",
+        "Sinh viên chọn môn muốn hủy và nhấn 'Hủy đăng ký'",
+        "Hệ thống hiển thị hộp thoại xác nhận",
+        "Sinh viên xác nhận",
+        "Hệ thống hủy đăng ký, cập nhật sĩ số và gửi thông báo"
+      ],
+      "exceptions": [
+        ["Quá thời hạn hủy", "Hiển thị thông báo đã hết thời hạn hủy đăng ký"],
+        ["Môn là điều kiện tiên quyết của môn khác đã đăng ký", "Cảnh báo và yêu cầu hủy môn phụ thuộc trước"]
+      ],
+      "pre": ["Sinh viên đã đăng nhập", "Sinh viên có ít nhất một môn đã đăng ký"],
+      "post": ["Môn học bị gỡ khỏi danh sách đăng ký", "Chỗ trống của lớp học phần được trả lại"],
+      "supl": [],
+      "milestone": "P1",
+      "priority": "P1-High"
+    },
+    {
+      "id": "UC-DK-03",
+      "feat": "FEAT-01",
+      "title": "Xem lịch sử đăng ký",
+      "actor": "sinh viên",
+      "want": "xem lịch sử đăng ký và hủy đăng ký các môn học qua các học kỳ",
+      "goal": "đối chiếu và theo dõi các thay đổi của mình",
+      "ac": [
+        "Hiển thị danh sách đăng ký theo học kỳ, gồm trạng thái (đã đăng ký / đã hủy) và thời điểm",
+        "Lọc được theo học kỳ"
+      ],
+      "flow": [
+        "Sinh viên chọn 'Lịch sử đăng ký'",
+        "Sinh viên chọn học kỳ (mặc định là học kỳ hiện tại)",
+        "Hệ thống hiển thị danh sách đăng ký của học kỳ đó"
+      ],
+      "exceptions": [
+        ["Chưa có dữ liệu", "Hiển thị thông báo chưa có lịch sử đăng ký"]
+      ],
+      "pre": ["Sinh viên đã đăng nhập"],
+      "post": ["Không thay đổi dữ liệu"],
+      "supl": [],
+      "milestone": "P2",
+      "priority": "P2-Medium"
+    },
+    {
+      "id": "UC-TKB-01",
+      "feat": "FEAT-02",
+      "title": "Xếp thời khóa biểu tự động",
+      "actor": "sinh viên",
+      "want": "để hệ thống tự xếp thời khóa biểu từ các môn tôi đã chọn",
+      "goal": "có thời khóa biểu không trùng lịch mà không phải xếp thủ công",
+      "ac": [
+        "Thời khóa biểu đề xuất không có hai lớp học phần trùng giờ",
+        "Nếu có nhiều phương án, sinh viên được xem và chọn một phương án",
+        "Nếu không có phương án hợp lệ, hệ thống chỉ rõ môn gây xung đột"
+      ],
+      "flow": [
+        "Sinh viên chọn các môn muốn học trong học kỳ",
+        "Sinh viên nhấn 'Xếp thời khóa biểu'",
+        "Hệ thống tạo các phương án thời khóa biểu không trùng lịch",
+        "Sinh viên xem và chọn một phương án",
+        "Hệ thống lưu thời khóa biểu của sinh viên"
+      ],
+      "exceptions": [
+        ["Không có phương án hợp lệ", "Liệt kê các môn xung đột và gợi ý đổi lớp học phần"],
+        ["Lớp học phần hết chỗ", "Loại lớp đó khỏi phương án và thông báo cho sinh viên"]
+      ],
+      "pre": ["Sinh viên đã đăng nhập", "Sinh viên đã chọn ít nhất một môn"],
+      "post": ["Thời khóa biểu cá nhân được lưu"],
+      "supl": ["SUPL-P-01"],
+      "milestone": "P1",
+      "priority": "P1-High"
+    },
+    {
+      "id": "UC-MH-01",
+      "feat": "FEAT-04",
+      "title": "Quản lý danh mục môn học",
+      "actor": "nhân viên Phòng Đào tạo",
+      "want": "thêm, sửa và ngừng mở các môn học trong danh mục",
+      "goal": "danh mục môn học luôn chính xác để sinh viên đăng ký",
+      "ac": [
+        "Thêm được môn mới với mã môn, tên, số tín chỉ và điều kiện tiên quyết",
+        "Không cho phép trùng mã môn",
+        "Môn đã ngừng mở không còn hiển thị trong danh sách đăng ký của học kỳ sau"
+      ],
+      "flow": [
+        "Nhân viên mở trang 'Danh mục môn học'",
+        "Nhân viên chọn thêm mới hoặc chọn một môn để sửa",
+        "Nhân viên nhập thông tin môn học và lưu",
+        "Hệ thống kiểm tra tính hợp lệ của dữ liệu",
+        "Hệ thống lưu và cập nhật danh mục"
+      ],
+      "exceptions": [
+        ["Trùng mã môn", "Hiển thị lỗi và không lưu"],
+        ["Môn đang có sinh viên đăng ký", "Cảnh báo, chỉ cho phép ngừng mở từ học kỳ sau"]
+      ],
+      "pre": ["Nhân viên đã đăng nhập với vai trò Phòng Đào tạo"],
+      "post": ["Danh mục môn học được cập nhật"],
+      "supl": [],
+      "milestone": "P1",
+      "priority": "P0-Critical"
+    },
+    {
+      "id": "UC-CT-01",
+      "feat": "FEAT-03",
+      "title": "Tra cứu chương trình đào tạo",
+      "actor": "sinh viên",
+      "want": "tra cứu chương trình đào tạo của ngành mình",
+      "goal": "biết mình cần học những môn nào để tốt nghiệp",
+      "ac": [
+        "Hiển thị các môn theo học kỳ gợi ý và theo nhóm (bắt buộc / tự chọn)",
+        "Đánh dấu các môn đã hoàn thành",
+        "Tìm kiếm được theo mã môn hoặc tên môn"
+      ],
+      "flow": [
+        "Sinh viên chọn 'Chương trình đào tạo'",
+        "Hệ thống hiển thị CTĐT của ngành sinh viên đang học",
+        "Sinh viên lọc hoặc tìm kiếm môn học"
+      ],
+      "exceptions": [
+        ["Chưa có CTĐT cho ngành", "Hiển thị thông báo và hướng dẫn liên hệ Phòng Đào tạo"]
+      ],
+      "pre": ["Sinh viên đã đăng nhập"],
+      "post": ["Không thay đổi dữ liệu"],
+      "supl": [],
+      "milestone": "P2",
+      "priority": "P2-Medium"
+    },
+    {
+      "id": "UC-CT-02",
+      "feat": "FEAT-03",
+      "title": "Xem dashboard tiến độ học tập",
+      "actor": "sinh viên",
+      "want": "xem tổng quan tiến độ học tập của mình",
+      "goal": "biết số tín chỉ đã tích lũy, điểm trung bình và các môn còn thiếu",
+      "ac": [
+        "Hiển thị số tín chỉ đã tích lũy và còn thiếu",
+        "Hiển thị điểm trung bình tích lũy theo từng học kỳ",
+        "Hiển thị danh sách môn còn thiếu so với CTĐT"
+      ],
+      "flow": [
+        "Sinh viên chọn 'Tiến độ học tập'",
+        "Hệ thống tổng hợp kết quả học tập và đối chiếu với CTĐT",
+        "Hệ thống hiển thị dashboard"
+      ],
+      "exceptions": [
+        ["Chưa có điểm", "Hiển thị dashboard với số liệu bằng 0 và thông báo chưa có dữ liệu điểm"]
+      ],
+      "pre": ["Sinh viên đã đăng nhập"],
+      "post": ["Không thay đổi dữ liệu"],
+      "supl": [],
+      "milestone": "P2",
+      "priority": "P2-Medium"
+    },
+    {
+      "id": "UC-CB-01",
+      "feat": "FEAT-05",
+      "title": "Cảnh báo học vụ sớm",
+      "actor": "cố vấn học tập",
+      "want": "nhận cảnh báo về những sinh viên có nguy cơ học vụ",
+      "goal": "kịp thời hỗ trợ trước khi sinh viên bị xử lý học vụ",
+      "ac": [
+        "Hệ thống tự động xác định sinh viên có nguy cơ theo các tiêu chí học vụ đã cấu hình",
+        "Cố vấn học tập nhận thông báo kèm lý do cảnh báo",
+        "Sinh viên được cảnh báo cũng nhận thông báo của mình"
+      ],
+      "flow": [
+        "Hệ thống cập nhật dữ liệu điểm của học kỳ",
+        "Hệ thống đối chiếu từng sinh viên với tiêu chí cảnh báo",
+        "Hệ thống tạo danh sách sinh viên có nguy cơ",
+        "Hệ thống gửi thông báo cho cố vấn học tập và sinh viên"
+      ],
+      "exceptions": [
+        ["Thiếu dữ liệu điểm", "Bỏ qua sinh viên đó và ghi nhật ký để kiểm tra lại"]
+      ],
+      "pre": ["Dữ liệu điểm của học kỳ đã được cập nhật", "Tiêu chí cảnh báo đã được cấu hình"],
+      "post": ["Cảnh báo được ghi nhận và gửi đi"],
+      "supl": [],
+      "milestone": "P3",
+      "priority": "P2-Medium"
+    },
+    {
+      "id": "UC-CB-02",
+      "feat": "FEAT-05",
+      "title": "Xuất báo cáo phân tích học vụ",
+      "actor": "nhân viên Phòng Đào tạo",
+      "want": "xem và xuất báo cáo phân tích tình hình học vụ theo khoa và khóa",
+      "goal": "nắm tình hình chung và ra quyết định",
+      "ac": [
+        "Lọc được theo khoa, khóa và học kỳ",
+        "Hiển thị thống kê số sinh viên theo từng mức cảnh báo",
+        "Xuất được báo cáo ra file (PDF hoặc Excel)"
+      ],
+      "flow": [
+        "Nhân viên mở trang 'Báo cáo học vụ'",
+        "Nhân viên chọn khoa, khóa và học kỳ",
+        "Hệ thống hiển thị thống kê",
+        "Nhân viên chọn 'Xuất báo cáo'"
+      ],
+      "exceptions": [
+        ["Không có dữ liệu theo bộ lọc", "Hiển thị thông báo không có dữ liệu"]
+      ],
+      "pre": ["Nhân viên đã đăng nhập với vai trò Phòng Đào tạo"],
+      "post": ["File báo cáo được tạo"],
+      "supl": [],
+      "milestone": "P3",
+      "priority": "P3-Low"
+    },
+    {
+      "id": "UC-CB-03",
+      "feat": "FEAT-05",
+      "title": "Gợi ý học tập bằng AI",
+      "actor": "sinh viên",
+      "want": "nhận gợi ý học tập dựa trên kết quả học tập của mình",
+      "goal": "cải thiện kết quả và tránh bị cảnh báo học vụ",
+      "ac": [
+        "Mỗi gợi ý nêu rõ căn cứ (môn học, điểm liên quan)",
+        "Sinh viên có thể bỏ qua hoặc đánh giá gợi ý hữu ích / không hữu ích",
+        "Gợi ý không làm thay đổi dữ liệu đăng ký hay điểm của sinh viên"
+      ],
+      "flow": [
+        "Sinh viên mở mục 'Gợi ý học tập'",
+        "Hệ thống phân tích kết quả học tập của sinh viên",
+        "Hệ thống hiển thị danh sách gợi ý kèm căn cứ",
+        "Sinh viên xem, bỏ qua hoặc đánh giá từng gợi ý"
+      ],
+      "exceptions": [
+        ["Dịch vụ AI không khả dụng", "Hiển thị thông báo, các chức năng khác vẫn hoạt động bình thường"]
+      ],
+      "pre": ["Sinh viên đã đăng nhập", "Sinh viên có dữ liệu kết quả học tập"],
+      "post": ["Phản hồi của sinh viên về gợi ý được ghi nhận"],
+      "supl": [],
+      "milestone": "P3",
+      "priority": "P3-Low"
+    }
+  ],
+
+  "supls": [
+    {
+      "id": "SUPL-P-01",
+      "furps": "P",
+      "furpsName": "Performance",
+      "feats": ["FEAT-01", "FEAT-02"],
+      "title": "Hiệu năng — phản hồi ≤ 2s với 5.000 CCU",
+      "description": "Hệ thống phải phản hồi trong <= 2 giây với tối đa 5.000 người dùng đồng thời trong giờ cao điểm đăng ký môn học.",
+      "ac": [
+        "Performance test với JMeter: 5.000 CCU, thời gian phản hồi trung bình <= 2s, percentile 95 <= 3s",
+        "Test được thực hiện trước mỗi đợt đăng ký môn học"
+      ],
+      "test": [
+        "Dùng JMeter (script dự kiến: `tests/performance/registration-load-test.jmx`)",
+        "Chạy trên môi trường staging với cấu hình tương đương production"
+      ],
+      "milestone": "P1",
+      "priority": "P1-High"
+    },
+    {
+      "id": "SUPL-R-01",
+      "furps": "R",
+      "furpsName": "Reliability",
+      "feats": ["FEAT-01"],
+      "title": "Độ tin cậy — hệ thống sẵn sàng trong đợt đăng ký",
+      "description": "Hệ thống phải luôn sẵn sàng trong các đợt đăng ký môn học để sinh viên không bị gián đoạn. Mức khả dụng mục tiêu: >= 99,5% trong thời gian mở đăng ký (giá trị đề xuất, cần xác nhận với stakeholder).",
+      "ac": [
+        "Mức khả dụng đo được >= 99,5% trong mỗi đợt đăng ký",
+        "Khi có sự cố, dữ liệu đăng ký đã xác nhận không bị mất"
+      ],
+      "test": [
+        "Giám sát uptime của hệ thống trong suốt thời gian mở đăng ký",
+        "Kiểm thử phục hồi sau sự cố trên môi trường staging"
+      ],
+      "milestone": "P1",
+      "priority": "P1-High"
+    }
+  ]
+}

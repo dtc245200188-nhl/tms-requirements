@@ -1,0 +1,38 @@
+# Chạy MỘT LẦN sau khi đưa code lên GitHub:
+#   tab Actions -> "Bootstrap TMS" -> Run workflow
+# Việc làm: điền username vào README/config.yml, tạo labels, 3 milestones,
+# toàn bộ issue NEED/FEAT/UC/SUPL (từ .github/seed/requirements.json) và gắn quan hệ cha-con.
+# Chạy lại an toàn: issue đã có sẽ được bỏ qua. Tick "dry_run" để chỉ xem trước, không tạo gì.
+name: Bootstrap TMS
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Chạy thử: chỉ ghi log những gì sẽ làm, không tạo gì'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # để điền username vào README.md và config.yml
+  issues: write     # để tạo labels, milestones, issues
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/github-script@v7
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        with:
+          script: |
+            const bootstrap = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/bootstrap.js`);
+            const stats = await bootstrap({
+              github,
+              context,
+              core,
+              dryRun: process.env.DRY_RUN === 'true',
+            });
+            core.info(JSON.stringify(stats));
